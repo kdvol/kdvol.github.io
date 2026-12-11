@@ -665,7 +665,118 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
 .story-links a:hover{color:#C24A00;text-decoration:underline}
 .story-links .sep{color:#d3cec4;margin:0 5px}
 .story-links .v b{font-weight:600;color:#b5b0a4;margin-right:5px;font-variant-numeric:tabular-nums}
-</style></head><body>
+</style><style id="soonsal-nav-visibility-v3">
+.nav-menu a.nav-mobile-only{display:none}
+.nav>a.nav-desktop-link.biz{color:#F07040}
+.nav>a.nav-desktop-link.biz:hover{color:#ff8a52}
+.nav-menu a.biz{color:#F07040}
+@media(max-width:560px){
+  .nav>a.nav-desktop-link{display:none}
+  .nav-menu a.nav-mobile-only{display:block}
+  .nav-more.mobile-active>summary{color:#F07040;border-bottom-color:#F07040}
+  /* 코어 4개 + 더보기 = 5칸. 예전 CSS가 4칸이라 다섯 번째가 다음 줄로 넘어갔다.
+     이 블록은 페이지마다 나중에 주입되므로 안에 박힌 옛 규칙을 덮는다. */
+  .nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+  .nav>a,.nav-more>summary{justify-content:center;padding:11px 2px;font-size:11.5px;
+    letter-spacing:-.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:360px){
+  .nav>a,.nav-more>summary{font-size:10.5px;letter-spacing:-.5px;padding:11px 1px}
+}
+/* ── 눌러보고 싶게 ──────────────────────────────────────
+   탭은 '지금 어디' 말고는 아무것도 알려주지 않는다. 더보기는 특히 그렇다 —
+   안에 뭐가 있는지 모르면 누를 이유가 없다. 세 가지를 바꾼다:
+   (1) 밑줄이 자라며 눌리는 느낌, (2) 화살표가 열림에 반응, (3) 메뉴 안에
+   아이콘을 붙여 목록이 아니라 '갈 곳'으로 보이게. */
+.nav>a,.nav-more>summary{position:relative;transition:color .18s}
+.nav>a:after,.nav-more>summary:after{content:"";position:absolute;left:50%;right:50%;
+bottom:-1px;height:2px;background:#F07040;border-radius:2px;
+transition:left .22s cubic-bezier(.4,0,.2,1),right .22s cubic-bezier(.4,0,.2,1)}
+.nav>a:hover:after,.nav-more>summary:hover:after{left:18%;right:18%}
+.nav>a.active:after,.nav-more.active>summary:after{left:0;right:0}
+
+.nav-more>summary span[aria-hidden]{display:inline-block;transition:transform .22s ease;
+margin-left:2px}
+.nav-more[open]>summary span[aria-hidden]{transform:rotate(180deg)}
+.nav-more[open]>summary{color:#F07040}
+
+.nav-menu{animation:navdrop .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes navdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nav-menu a{transition:background .15s,color .15s,padding-left .15s}
+.nav-menu a:before{margin-right:7px;opacity:.9}
+.nav-menu a[href="/cardnews/"]:before{content:"🎴"}
+.nav-menu a[href="/poll/"]:before{content:"🗳"}
+.nav-menu a[href="/youtube/"]:before{content:"▶"}
+.nav-menu a[href="/school/"]:before{content:"🎓"}
+.nav-menu a[href="/collab/"]:before{content:"✉"}
+.nav-menu a[href="/talk/"]:before{content:"💬"}
+
+/* 더보기 안에 뭐가 있는지 한 줄로 알려준다 — 열기 전에 궁금해지는 건 이 지점이다 */
+.nav-more>summary:before{content:"";position:absolute;top:9px;right:6px;width:5px;height:5px;
+border-radius:50%;background:#F07040;opacity:0;transition:opacity .2s}
+.nav-more:not([open])>summary:hover:before{opacity:.85}
+@media(max-width:560px){
+  .nav-menu a{text-align:left;padding-left:14px}
+  .nav-more>summary:before{right:3px;top:7px}
+}
+
+/* ── 탭을 더 잘 보이게 (KD 2026-10-09 「nav 탭이 아예 안 보인다 — 튀지 않게, 지금보다 눈에 띄게」) ──
+   고정(sticky)하지 않는다 — 스크롤 흐름은 그대로. 대신 글자 대비·크기를 올리고, 지금 위치는 주황 밑줄. */
+.nav{background:#141414;border-bottom:1px solid #262626}
+.nav>a,.nav-more>summary{color:#cfc8bc;font-size:14px;letter-spacing:-.01em;padding:13px 22px}
+.nav>a:hover,.nav-more>summary:hover{color:#fff;background:#1b1b1b}
+.nav>a.active,.nav-more.active>summary{color:#F07040}
+@media(max-width:560px){
+  .nav>a,.nav-more>summary{font-size:13px;padding:12px 2px;letter-spacing:-.3px}
+}
+@media(max-width:360px){
+  .nav>a,.nav-more>summary{font-size:12px;padding:12px 1px}
+}
+@media(max-width:560px){
+  nav.nav>a,nav.nav>.nav-more>summary{font-size:min(13px,3.1vw);letter-spacing:-.7px;padding:12px 0}
+}
+</style>
+<style id="soonsal-search-v1">
+/* 헤더 — 한 축에 셋. 세로 중심이 하나여야 어긋나지 않는다 */
+.site-header{position:relative;display:grid;grid-template-columns:1fr auto 1fr;
+align-items:center;column-gap:12px;padding:20px max(16px, calc(50% - 400px));
+border-bottom:1px solid #222;background:#111}
+/* 칸을 못 박아 마크업 순서와 무관하게 만든다 */
+.site-header>.search-btn-header{grid-area:1/1;justify-self:start}
+.site-header>.logo-link{grid-area:1/2;justify-self:center}
+.site-header>.sub-btn-header{grid-area:1/3;justify-self:end}
+.site-header>.logo-link{display:flex;align-items:center;gap:10px;
+text-decoration:none;color:#fff}
+.logo-text{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+
+/* 구독 — 이 사이트의 유일한 전환점. 좁은 화면에서도 남는다 */
+.sub-btn-header{position:static;transform:none;display:inline-flex;
+align-items:center;background:#E55A00;color:#fff;padding:9px 18px;
+border-radius:999px;font-size:13px;font-weight:800;line-height:1;
+text-decoration:none;white-space:nowrap;transition:background .18s ease}
+.sub-btn-header:hover{background:#CC4F00}
+
+.search-btn-header{position:static;transform:none;display:flex;
+align-items:center;justify-content:center;width:36px;height:36px;
+border-radius:999px;color:#8a857c;text-decoration:none;
+transition:color .18s ease,background .18s ease}
+.search-btn-header:hover{color:#fff;background:#1e1e1e}
+
+@media(max-width:560px){
+  .site-header{padding:14px 12px;column-gap:8px}
+  .site-header .logo-text{font-size:18px}
+  .site-header .logo-link img,.site-header .logo-icon{height:26px}
+  .sub-btn-header{padding:7px 13px;font-size:11.5px;letter-spacing:-.3px}
+  .search-btn-header{width:32px;height:32px}
+}
+
+
+
+
+
+/* 구독하기가 있는 페이지에서는 그 왼쪽으로 비켜 앉는다 */
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="icon" href="/favicon.ico" sizes="any"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/></head><body>
 <div id="soonsal-live-ticker" style="display:none;"></div>
 <style>
 #soonsal-live-ticker{position:sticky;top:0;width:100%;height:34px;box-sizing:border-box;background:#0a0a0a;border-bottom:1px solid #1a1a1a;overflow:hidden;z-index:99999;user-select:none;-webkit-user-select:none}
@@ -706,8 +817,7 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
 </style>
 <script>
 (function(){'use strict';var WORKER_URL='https://soonsal-data.kd-d0a.workers.dev/';var COINGECKO_URL='https://api.coingecko.com/api/v3';var TRADFI_ORDER=['S&P 500','NASDAQ','Dow Jones','KOSPI','US 10Y','WTI Oil','Gold','DXY','EUR/USD','USD/JPY','USD/KRW'];var CRYPTO_ORDER=['Bitcoin','Ethereum','Solana','XRP','BNB','Crypto Total'];var CRYPTO_IDS={'Bitcoin':'bitcoin','Ethereum':'ethereum','Solana':'solana','XRP':'ripple','BNB':'binancecoin'};var REFRESH=60000;var container,timer,lastTradfi,lastCrypto;function init(){container=document.getElementById('soonsal-live-ticker');if(!container)return;container.style.display='block';container.innerHTML='<div class="stk-loading"><div class="stk-spin"></div>Loading market data...</div>';fetchAll();timer=setInterval(fetchAll,REFRESH)}function fetchAll(){var p1=fetchTradFi();var p2=fetchCrypto();Promise.allSettled?Promise.allSettled([p1,p2]).then(render):Promise.all([p1.catch(function(){return null}),p2.catch(function(){return null})]).then(render)}function fetchTradFi(){return fetch(WORKER_URL).then(function(r){return r.json()}).then(function(data){if(data.tradfi)lastTradfi=data;return data}).catch(function(e){console.warn('[Ticker] TradFi error:',e.message);return null})}function fetchCrypto(){var ids=Object.values(CRYPTO_IDS).join(',');var url=COINGECKO_URL+'/simple/price?ids='+ids+'&vs_currencies=usd&include_24hr_change=true&include_market_cap=true';var globalUrl=COINGECKO_URL+'/global';return Promise.all([fetch(url).then(function(r){return r.json()}),fetch(globalUrl).then(function(r){return r.json()}).catch(function(){return null})]).then(function(results){var prices=results[0];var global=results[1];var crypto={};for(var name in CRYPTO_IDS){var id=CRYPTO_IDS[name];var d=prices[id];if(!d)continue;var p=d.usd;var ch=d.usd_24h_change||0;crypto[name]={price:'$'+formatNum(p),change:(ch>=0?'+':'')+ch.toFixed(2)+'%',direction:ch>0.01?'up':ch<-0.01?'down':'zero'}}if(global&&global.data){var mc=global.data.total_market_cap&&global.data.total_market_cap.usd;var mch=global.data.market_cap_change_percentage_24h_usd;if(mc){crypto['Crypto Total']={price:'$'+(mc/1e12).toFixed(2)+'T',change:(mch>=0?'+':'')+(mch||0).toFixed(2)+'%',direction:mch>0?'up':mch<0?'down':'zero'}}}lastCrypto=crypto;return crypto}).catch(function(e){console.warn('[Ticker] Crypto error:',e.message);return null})}function render(){var tradfi=lastTradfi?lastTradfi.tradfi:{};var crypto=lastCrypto||{};var kst=lastTradfi?lastTradfi.kst:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});var html=[];html.push('<div class="stk-ts"><span class="stk-dot"></span><span class="stk-time">'+esc(kst)+' KST</span></div>');for(var i=0;i<TRADFI_ORDER.length;i++){var name=TRADFI_ORDER[i];var d=tradfi[name];if(d)html.push(makeItem(name,d,false))}html.push('<div class="stk-div"><span></span></div>');for(var j=0;j<CRYPTO_ORDER.length;j++){var cname=CRYPTO_ORDER[j];var cd=crypto[cname];if(cd)html.push(makeItem(cname,cd,true))}var track=html.join('');container.innerHTML='<div class="stk-track">'+track+track+'</div>'}function makeItem(name,d,isCrypto){var dir=d.direction||'zero';var arrow=dir==='up'?'<span class="au"></span>':dir==='down'?'<span class="ad"></span>':'';return'<div class="stk-item"><span class="stk-lbl'+(isCrypto?' crypto':'')+'">'+esc(name)+'</span><span class="stk-prc">'+esc(d.price)+'</span><span class="stk-chg '+dir+'">'+arrow+' '+esc(d.change)+'</span></div>'}function formatNum(n){if(n>=10000)return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(n>=100)return n.toFixed(2);if(n>=1)return n.toFixed(2);return n.toFixed(4)}function esc(s){if(!s)return'';var d=document.createElement('span');d.textContent=String(s);return d.innerHTML}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}})();
-</script>
-<header class="site-header"><a href="/search/" class="search-btn-header" aria-label="검색"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a><a class="logo-link" href="/"><img src="/assets/soonsal-logo-white.png" alt="" onerror="this.style.display='none'"><span class="logo-text"><span class="ss-ko">순살브리핑</span> <span class="ss-yes">Soonsal</span></span></a><a href="https://subscribe.soonsal.com/subscribe" target="_blank" rel="noopener" class="sub-btn-header">구독하기</a></header><nav class="nav" aria-label="주요 메뉴"><a href="/newsletters/">뉴스레터</a><a href="/chart/">순살차트</a><a href="/cardnews/">순스타그램</a><a href="/talk/">순살톡</a><a href="/poll/">오늘의 질문</a><script src="/assets/ss-header.js" defer></script></nav><div class="wrap">
+</script><header class="site-header"><a href="/search/" class="search-btn-header" aria-label="검색"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a><a class="logo-link" href="/"><img src="/assets/soonsal-logo-white.png" alt="" onerror="this.style.display='none'"><span class="logo-text"><span class="ss-ko">순살브리핑</span> <span class="ss-yes">Soonsal</span></span></a><a href="https://subscribe.soonsal.com/subscribe" target="_blank" rel="noopener" class="sub-btn-header">구독하기</a></header><nav class="nav" aria-label="주요 메뉴"><a href="/newsletters/">뉴스레터</a><a href="/chart/">순살차트</a><a href="/cardnews/">순스타그램</a><a href="/talk/">순살톡</a><a href="/poll/">오늘의 질문</a><script src="/assets/ss-header.js" defer></script></nav><div class="wrap">
 
 
 <section class="hero"><div class="hk"><b>오늘의 순살</b><span>12월 11일 금요일</span></div><h1 class="hi">글로벌 금융·경제 뉴스, 매일 아침 5분 살코기만</h1><div class="hlist"><a class="hs" href="#story-1" data-n="1"><span class="hn">1</span><span class="ht">🏗️ 앤스로픽을 잡고도 공사장을 멈춘 엔스케일</span></a><a class="hs" href="#story-2" data-n="2"><span class="hn">2</span><span class="ht">⛽ 기름 중개상이 한국 정유 공장을 사는 이유</span></a><a class="hs" href="#story-3" data-n="3"><span class="hn">3</span><span class="ht">🕶️ 구글이 안경을 다시 팔며 젠틀몬스터부터 부른 이유</span></a><a class="hs" href="#story-4" data-n="4"><span class="hn">4</span><span class="ht">🐾 반려동물의 마지막 날도 사업이 된 미국</span></a><a class="hs" href="#story-5" data-n="5"><span class="hn">5</span><span class="ht">🎰 월가 1위 은행이 계산한 스포츠 베팅 붐의 뒷감당</span></a></div><div class="hm"><a href="https://subscribe.soonsal.com/subscribe" target="_blank" rel="noopener">매일 아침 메일로 받기 →</a></div></section>
@@ -748,7 +858,7 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
         <span class="section-title">순모닝! 우리가 잠든 사이 무슨 일들이?</span>
       </div>
       <div class="market-update-body">
-        <p>▪ <span><strong>주가 떨어져도 연준은 안 받쳐 줌.</strong> 11월 미국 물가가 0.1% 내렸는데도 주식은 크게 밀렸음. 연준이 내년에도 금리를 두 번 더 올리겠다는 뜻을 안 굽혔기 때문. AI 데이터센터 자금 걱정도 겹침</span></p>
+        <p>▪ <span><strong>주가 떨어져도 연준은 안 받쳐 줌.</strong> 11월 미국 물가가 한 달 새 0.1% 내렸는데도 주식은 크게 밀렸음. 연준이 내년에도 금리를 두 번 더 올리겠다는 뜻을 안 굽혔기 때문. AI 데이터센터 자금 걱정도 겹침</span></p>
         <p>▪ <span><strong>미국 집 거래, 16년여 만에 최저.</strong> 주택담보대출 금리가 7%를 넘자 기존 주택 판매가 두 달 새 12% 줄었음. 1년 전보다도 15% 적음. 연준이 내년에도 올리겠다니 팔 사람도 살 사람도 손을 놓은 상황</span></p>
         <p>▪ <span><strong>엔비디아, 벌금 경고.</strong> 미뤄 둔 분기 보고서에 미 법무부·상무부·SEC 조사를 적고, 벌금이 클 수 있다고 밝혔음. 싱가포르 고객사가 수출 통제를 어겼는지가 쟁점. 주가도 5% 넘게 빠졌음</span></p>
         <p>▪ <span><strong>AI 데이터센터주 투매.</strong> 엔스케일 공사 중단에 데이터센터 임대 회사 네비우스 <span class="sub">(NBIS)</span>가 10% 가까이 밀림. 장비주 어플라이드머티어리얼즈 <span class="sub">(AMAT)</span>도 9% 빠짐. 브로드컴 <span class="sub">(AVGO)</span>은 AI 칩 전망을 올려 2% 오름</span></p>
@@ -809,9 +919,9 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
         <div class="bullet"><span class="dot">◾</span><span>계약서는 있는데 공사비가 없는 건 시간차 때문. 앤스로픽은 6년에 걸쳐 돈을 나눠 냄. <strong>그런데 건물·전기·칩 값은 첫 삽을 뜨기 전부터 빌려 와야 함</strong>. 엔스케일이 낸 상장 신고서를 보면, 앤스로픽 일을 할 돈을 확실히 대 주겠다는 은행·투자자는 아직 단 한 곳도 없음. 칩을 대 주는 엔비디아와 공사비 브리지론 <span class="sub">(본 대출 전에 잠깐 끌어다 쓰는 돈)</span> 보증을 두고 벌인 협상마저 늘어지는 중. 고객이 아무리 좋아도 쩐주 없인 삽을 못 뜸</span></div>
         <div class="bullet"><span class="dot">◾</span><span>엔스케일 혼자 숨이 찬 게 아님. 미국 사모대출 큰손 블루아울 <span class="sub">(Blue Owl)</span>은 최대 250억불로 거론되던 아시아 데이터센터 사업 매각을 값이 안 맞아 보류함. 오픈AI에 가장 크게 건 소프트뱅크는 영구채 가산금리가 역대 최악인 16%포인트까지 벌어졌음 <span class="sub">(그만큼 비싸게 빌려야 함)</span>. 오픈AI 데이터센터를 지어 주는 오라클 회사채는 투자등급 <span class="sub">(BBB-)</span>인데도 BB 등급 정크 채권보다 가산금리가 2%포인트 넘게 높음 <span class="note">(이번엔 시장이 먼저 강등)</span></span></div>
         <div class="bullet"><span class="dot">◾</span><span>이 장면엔 전례가 있음. 2000년 전후 미국 최대 통신장비 회사 루슨트 <span class="sub">(Lucent)</span>는 신생 통신사들에 81억불을 빌려주기로 약속해 가며 자기 장비를 팔았었음. 매출의 4분의 1에 가까운 규모. 고객 윈스타 <span class="sub">(Winstar; 미국 통신사)</span>가 2001년 파산하자 빌려준 돈과 매출이 같이 날아갔었음. 엔비디아가 칩을 사 줄 회사들에 지분·사채로 돈을 넣어 온 것도 같은 꼴. 엔비디아는 엔스케일에도 전환사채로 10억불을 약정해 뒀음</span></div>
-        <div class="bullet"><span class="dot">◾</span><span>한국도 2022년에 비슷한 돈 가뭄을 겪었었음. 강원도가 보증해 둔 레고랜드 채권을 대신 갚지 않겠다고 하자 채권시장이 얼어붙었음. 건설사들이 돈을 빌리려고 내놓은 회사채·기업어음 <span class="sub">(CP)</span>까지 안 팔렸던 것. 이듬해 말엔 태영건설이 개발사업 대출 <span class="sub">(PF)</span> 보증에 걸려 워크아웃에 들어갔었음. 계약엔 공사가 늦어지면 앤스로픽이 발을 뺄 수 있는 조항도 있는 상태. 그런데도 일단 엔스케일은 2027년 1분기까진 돈을 다 구할 거라고 행복 회로 돌리는 중</span></div>
+        <div class="bullet"><span class="dot">◾</span><span>한국도 2022년에 비슷한 돈 가뭄을 겪었었음. 강원도가 보증해 둔 레고랜드 채권을 대신 갚지 않겠다고 하자 채권시장이 얼어붙었음. 건설사들이 돈을 빌리려고 내놓은 회사채·기업어음 <span class="sub">(CP)</span>까지 안 팔렸던 것. 이듬해 말엔 태영건설이 개발사업 대출 <span class="sub">(PF)</span> 보증에 걸려 워크아웃에 들어갔었음. 계약엔 공사가 늦어지면 앤스로픽이 발을 뺄 수 있는 조항도 있는 상태. 그런데도 일단 엔스케일은 2027년 1분기엔 자금 조달을 끝낼 거라고 행복 회로 돌리는 중</span></div>
       </div>
-      <p style="font-size:11px; color:#aaa; margin:12px 0 0 0;">매수매도 추천 아님, 순살도 주주 아님</p><div class="story-links"><div class="row"><span class="k">나온 것</span><span class="v"><a href="/wiki/anthropic.html">앤스로픽</a><span class="sep">·</span><a href="/wiki/nvidia.html">엔비디아</a><span class="sep">·</span><a href="/wiki/openai.html">오픈AI</a><span class="sep">·</span><a href="/wiki/softbank.html">소프트뱅크</a><span class="sep">·</span><a href="/topics/ai.html">AI</a></span></div><div class="row"><span class="k">같은 흐름</span><span class="v"><a href="/newsletters/2026/1103.html#story-1" title="바로 그 서버 약정 못 끊는 구조"><b>11-03</b>손님은 떠나도 되는데, 서버값은 대부분 못 끊음</a></span></div><div class="row"><span class="k"></span><span class="v"><a href="/newsletters/2026/1023.html#story-1" title="공시로 드러난 거대 약정 선례"><b>10-23</b>메타 주주들이 놀란 8,250억불 계약서</a></span></div></div>
+      <p style="font-size:11px; color:#aaa; margin:12px 0 0 0;">매수매도 추천 아님, 순살도 주주 아님</p><div class="story-links"><div class="row"><span class="k">나온 것</span><span class="v"><a href="/wiki/anthropic.html">앤스로픽</a><span class="sep">·</span><a href="/wiki/nvidia.html">엔비디아</a><span class="sep">·</span><a href="/wiki/openai.html">오픈AI</a><span class="sep">·</span><a href="/wiki/softbank.html">소프트뱅크</a><span class="sep">·</span><a href="/topics/ai.html">AI</a></span></div><div class="row"><span class="k">같은 흐름</span><span class="v"><a href="/newsletters/2026/1022.html#story-2" title="데이터센터 건설 지연 원인의 다른 사례"><b>10-22</b>데이터센터 지으려면 동네에 배당부터</a></span></div><div class="row"><span class="k"></span><span class="v"><a href="/newsletters/2026/1023.html#story-1" title="빅테크 AI 투자 부담 커지는 같은 흐름"><b>10-23</b>메타 주주들이 놀란 8,250억불 계약서</a></span></div></div>
     </div>
 <!-- STORY 2 -->    <div class="story" id="story-2" role="article" aria-labelledby="story-2-title" data-ss-story="1211-2" data-ss-issue="1211">
       <span class="story-label">ENERGY · KOREA</span>
@@ -823,7 +933,7 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
         <div class="bullet"><span class="dot">◾</span><span>비톨이 노리는 건 원료와 판로. 인천 공장 정제 능력은 국내 정유 4사 전체의 10분의 1쯤 <span class="sub">(하루 37만5천 배럴)</span>. 페트병·옷 원료인 파라자일렌도 만듦. 한국 정유사는 지금껏 원유 대부분을 중동에서 배로 들여왔음. 전 세계 산지의 원유를 굴리는 중개상이 주인으로 들어오면, 어디서 원유를 사 올지부터 달라질 수 있음. 만든 휘발유·경유를 어느 나라에 팔지 정하는 것도 비톨 손에 들어감 <span class="note">(주유소 기름값은?)</span></span></div>
         <div class="bullet"><span class="dot">◾</span><span>다른 정유 3사엔 이미 외국 석유 회사가 주주로 있음. 에쓰오일은 사우디 국영 석유사 아람코가 63%를 쥔 최대주주. GS칼텍스는 1967년부터 미국 셰브론과 반반 합작. HD현대오일뱅크 지분 17%도 2019년 아람코가 사 갔었음. 셋 다 원유를 캐는 회사. 중개상이 정유 공장 주인이 된 전례는 유럽에 있음. 2012년 스위스 중개상 건버 <span class="sub">(Gunvor)</span>는 파산한 정유사 페트로플러스의 벨기에·독일 공장을 사들였었음</span></div>
       </div>
-      <p style="font-size:11px; color:#aaa; margin:12px 0 0 0;">매수매도 추천 아님, 순살도 주주 아님</p><div class="story-links"><div class="row"><span class="k">나온 것</span><span class="v"><a href="/wiki/oil.html">원유</a><span class="sep">·</span><a href="/wiki/aramco.html">아람코</a><span class="sep">·</span><a href="/topics/energy.html">에너지·원자재</a></span></div><div class="row"><span class="k">같은 흐름</span><span class="v"><a href="/newsletters/2026/1016.html#story-5" title="호르무즈 이후 정유 마진 호황"><b>10-16</b>기름값 전쟁에 제일 신난 건 미국 정유사</a></span></div></div>
+      <p style="font-size:11px; color:#aaa; margin:12px 0 0 0;">매수매도 추천 아님, 순살도 주주 아님</p><div class="story-links"><div class="row"><span class="k">나온 것</span><span class="v"><a href="/wiki/oil.html">원유</a><span class="sep">·</span><a href="/wiki/aramco.html">아람코</a><span class="sep">·</span><a href="/topics/energy.html">에너지·원자재</a></span></div><div class="row"><span class="k">같은 흐름</span><span class="v"><a href="/newsletters/2026/1016.html#story-5" title="정유·원유 중개 마진 급증의 같은 흐름"><b>10-16</b>기름값 전쟁에 제일 신난 건 미국 정유사</a></span></div></div>
     </div>
 <!-- STORY 3 -->    <div class="story" id="story-3" role="article" aria-labelledby="story-3-title" data-ss-story="1211-3" data-ss-issue="1211">
       <span class="story-label">TECH · FASHION</span>
@@ -832,10 +942,10 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
         <div class="bullet"><span class="dot">◾</span><span>구글이 일반 소비자에게 다시 안경을 팔기 시작함. 이번엔 한국 안경 브랜드 젠틀몬스터 옷을 입혔음. 구글·삼성이 같이 만든 AI 안경이 미국에서 판매에 들어갔고, 젠틀몬스터판은 한국에서도 나왔음. 값은 449~489불. 미국 안경 브랜드 와비파커 <span class="sub">(Warby Parker)</span>판은 395불부터 시작해 조금 더 쌈. 겉보기엔 그냥 뿔테 안경인데, 다리에 카메라와 스피커, 마이크가 들어 있음</span></div>
         <div class="bullet"><span class="dot">◾</span><span>화면은 없음. 대신 안경에 대고 말을 걸면 구글 AI 제미나이 <span class="sub">(Gemini)</span>가 귀에 대답해 줌. 눈앞 물건을 찍어서 이게 뭐냐고 물어보거나, 걸으면서 길을 묻는 식. 혼자서는 못 돌고 휴대폰이 꼭 있어야 함. 갤럭시·픽셀은 물론 아이폰13 프로 이상과도 연동. 애플 안경은 2027년에야 나올 거란 보도가 있음. 그 전에 아이폰 손님부터 먼저 붙잡겠다는 것. 첫 리뷰는 냉정했음. 카메라 달린 「변태 안경」 소리를 감수할 만큼 결정적인 기능은 아직 없다는 것</span></div>
         <div class="bullet"><span class="dot">◾</span><span>구글이 패션 회사부터 끌어들인 건 글래스의 실패 때문. 2013년 1,500불짜리 구글 글래스는 이마에 작은 컴퓨터를 붙인 생김새부터 튀었었음. 쓴 사람은 「글래스홀」 <span class="sub">(Glass+asshole)</span> 소리를 들었고, 샌프란시스코 술집 몇 곳은 출입을 막았었음. 2015년 1월 일반 판매 중단. <strong>이번엔 기계처럼 안 보이는 게 먼저</strong>. 구글은 작년 젠틀몬스터 지분 4%쯤을 1억불가량에 사 두고 디자인을 맡겼음</span></div>
-        <div class="bullet"><span class="dot">◾</span><span>경쟁자 메타는 이미 앞서 달리는 중. 레이밴 만드는 세계 최대 안경 회사 에실로룩소티카 <span class="sub">(EssilorLuxottica)</span>와 손잡고 AI 안경 판매를 작년 세 배 넘게 늘렸음. 근데 정작 발목을 잡는 건 안경에 달린 카메라. 메타는 안경으로 찍힌 영상을 AI 학습에 씀. 그런데 이를 검수하던 케냐 외주 직원들이 남의 화장실·옷 갈아입는 장면까지 봤다는 보도가 나왔음. 캘리포니아에선 메타 상대 집단소송도 걸림 <span class="note">(찍는 사람보다 찍히는 사람이 더 많은 기기)</span></span></div>
+        <div class="bullet"><span class="dot">◾</span><span>경쟁자 메타는 이미 앞서 달리는 중. 레이밴 만드는 세계 최대 안경 회사 에실로룩소티카 <span class="sub">(EssilorLuxottica)</span>와 손잡고 AI 안경 판매를 작년 세 배 넘게 늘렸음. 근데 정작 발목을 잡는 건 안경에 달린 카메라. 메타는 안경 영상을 AI 학습에 쓴다는 의혹을 받음. 이를 검수하던 케냐 외주 직원들이 화장실·옷 갈아입는 장면까지 봤다는 보도가 나왔음. 캘리포니아에선 메타 상대 집단소송도 걸림 <span class="note">(찍는 사람보다 찍히는 사람이 더 많은 기기)</span></span></div>
         <div class="bullet"><span class="dot">◾</span><span>이 싸움에서 몸값이 오르는 건 안경 회사. 빅테크는 칩과 AI는 잘 만들어도, 사람들이 매일 얼굴에 쓰고 싶어 하는 테는 못 만듦. 그래서 구글은 와비파커에도 최대 1억5천만불을 대기로 했음. 메타도 짝꿍인 에실로룩소티카 지분을 따로 사 들였음. 작년 매출 7,724억원을 낸 젠틀몬스터도 이제 빅테크가 줄을 서는 회사. 스마트폰은 애플·삼성이 쥐었지만, 얼굴 위 자리는 안경 브랜드가 문을 열어 줘야 빅테크가 들어가는 구조</span></div>
       </div>
-      <p style="font-size:11px; color:#aaa; margin:12px 0 0 0;">매수매도 추천 아님, 순살도 주주 아님</p><div class="story-links"><div class="row"><span class="k">나온 것</span><span class="v"><a href="/wiki/google.html">구글</a><span class="sep">·</span><a href="/wiki/apple.html">애플</a><span class="sep">·</span><a href="/wiki/cisco.html">시스코</a><span class="sep">·</span><a href="/wiki/meta.html">메타</a><span class="sep">·</span><a href="/topics/bigtech.html">빅테크</a></span></div><div class="row"><span class="k">같은 흐름</span><span class="v"><a href="/newsletters/2026/1112.html#story-2" title="같은 안경 파트너십의 전편"><b>11-12</b>메타 독식 AI 안경판에, 삼성·젠틀몬스터 도전장</a></span></div></div>
+      <p style="font-size:11px; color:#aaa; margin:12px 0 0 0;">매수매도 추천 아님, 순살도 주주 아님</p><div class="story-links"><div class="row"><span class="k">나온 것</span><span class="v"><a href="/wiki/google.html">구글</a><span class="sep">·</span><a href="/wiki/apple.html">애플</a><span class="sep">·</span><a href="/wiki/cisco.html">시스코</a><span class="sep">·</span><a href="/wiki/meta.html">메타</a><span class="sep">·</span><a href="/topics/bigtech.html">빅테크</a></span></div><div class="row"><span class="k">같은 흐름</span><span class="v"><a href="/newsletters/2026/1112.html#story-2" title="메타 독식 AI안경 경쟁의 앞 장면"><b>11-12</b>메타 독식 AI 안경판에, 삼성·젠틀몬스터 도전장</a></span></div><div class="row"><span class="k"></span><span class="v"><a href="/newsletters/2026/1029.html#story-4" title="안경 산업 주도권 다툼 연장"><b>10-29</b>레이밴 상속자, 아버지가 고른 CEO를 저격</a></span></div></div>
     </div>
 <!-- MID SLOT -->
 <div class="mid-slot" style="margin:4px 0 36px;"><table cellpadding="0" cellspacing="0" width="100%" style="background:#171513;border:1px solid #26221e;border-radius:16px;"><tr><td style="padding:18px 18px 16px;"><table cellpadding="0" cellspacing="0" width="100%"><tr><td style="font-size:12px;font-weight:800;"><span style="display:inline-block;background:#F07040;color:#12100e;border-radius:999px;padding:3px 10px;">🗳️ 오늘의 질문</span></td></tr><tr><td style="padding:14px 0 2px;font-size:12px;font-weight:700;color:#8b8578;">12월 9일 수요일</td></tr><tr><td style="font-size:18px;font-weight:800;line-height:1.4;color:#f6f1e8;">반토막 뒤에야 목표 깎은 JP모건, 그래도 35% 더 간대. 순살러는 믿음?</td></tr></table><table cellpadding="0" cellspacing="0" width="100%" style="margin-top:14px;"><tr><td width="50%" style="padding:0 4px;"><table cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" style="border:1.5px solid #F07040;border-radius:999px;padding:11px 8px;"><a href="https://soonsal.com/poll/#d-2026-12-09" style="color:#f6f1e8;font-size:14px;font-weight:800;text-decoration:none;display:block;">믿고 버틴다</a></td></tr></table></td><td width="50%" style="padding:0 4px;"><table cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" style="border:1.5px solid #F07040;border-radius:999px;padding:11px 8px;"><a href="https://soonsal.com/poll/#d-2026-12-09" style="color:#f6f1e8;font-size:14px;font-weight:800;text-decoration:none;display:block;">안 믿는다</a></td></tr></table></td></tr></table><p style="margin:10px 0 0;font-size:12px;color:#8b8578;">누르고 결과 보기</p><p style="margin:10px 0 0;font-size:12px;"><a href="https://soonsal.com/newsletters/2026/1209.html#story-1" style="color:#8b8578;text-decoration:none;">📰 꼭대기에서 올리고 바닥에서 깎은 코스피 &#8594;</a></p></td></tr></table></div>
@@ -859,10 +969,10 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
         <div class="bullet"><span class="dot">◾</span><span>1990년 미국 NFL 커미셔너 <span class="sub">(미국 프로풋볼리그 총재)</span>는 의회에 나와 스포츠 베팅이 경기를 망친다고 증언했었음. 지금은 미국 인구 3분의 2가 휴대폰으로 스포츠에 돈을 걸 수 있는 주에 살고 있음. 2018년 연방 금지법 위헌 결정 뒤 주마다 문을 연 결과. 작년 한 해 스포츠북 <span class="sub">(합법 베팅 업체)</span>에 걸린 돈만 1,670억불. 올여름 월드컵 땐 베팅 앱 드래프트킹스 <span class="sub">(DraftKings)</span>에 들어온 베팅 건수가 2022년 대회의 7.5배였음</span></div>
         <div class="bullet"><span class="dot">◾</span><span>JP모건 자산운용 투자전략 책임자가 이 붐의 뒷감당을 따져 봤음. 보고서 제목부터 「죄의 대가」 <span class="sub">(The Wages of Sin)</span>. 온라인 베팅이 풀린 주에선 파산할 확률이 25% 올랐고, 카드 연체도 24% 늘었음. 차량 절도는 40%나 증가. <strong>베팅이 풀린 주에선 가계가 투자에 넣던 돈이 21% 줄었음</strong> <span class="sub">(인과 증명은 아님)</span>. 저축이 적은 집만 보면 분기마다 투자하던 돈이 153불에서 7불로, 96%가 사라졌음</span></div>
         <div class="bullet"><span class="dot">◾</span><span>주 정부 세금 계산도 안 맞음. 복권은 100불어치를 팔면 주 정부 금고에 30불쯤 남음. 스포츠 베팅은 100불이 걸려도 세금으로 들어오는 건 1.72불. 베팅이 풀리고 4년이 지나자 그 주의 복권 순수입은 19~25% 줄었음. 세금 많이 내던 복권 손님이 세금 적게 내는 베팅 앱으로 옮겨 간 것. 반면 같은 100불에서 베팅 업체가 세금 떼고 남기는 돈은 7.15불로 주 정부 몫의 네 배가 넘음 <span class="note">(남 좋은 일)</span></span></div>
-        <div class="bullet"><span class="dot">◾</span><span>그사이 판은 예측시장 <span class="sub">(선거·경기 결과에 돈을 거는 곳)</span>으로 번지는 중. 칼시 <span class="sub">(Kalshi)</span> 몸값은 1년 새 50억불에서 400억불로 뛰었고, 폴리마켓 <span class="sub">(Polymarket)</span>은 60배가 됐음. 예측시장 내부자 거래로는 첫 형사재판도 열렸음. 특수부대 군인이 마두로 <span class="sub">(베네수엘라 지도자)</span> 체포 작전을 미리 알고 폴리마켓에 걸어 41만불 가까이 벌었다는 혐의. 변호인 논리는 폴리마켓은 주식이 아니라 도박이니 내부자 거래도 아니라는 것</span></div>
-        <div class="bullet"><span class="dot">◾</span><span>다른 나라는 브레이크부터 찾는 중. 영국은 도박에 신용카드를 못 쓰게 했고, 전자지갑으로 돌아가는 길까지 막아 둠. 호주에선 베팅 업체 광고 문자·알림을 끊은 사람들이 베팅에 쓴 돈이 39% 줄었다는 실험 결과가 나왔음. 한국은 합법 문을 좁게 열어 둔 사이 불법 시장이 커졌음. 불법 도박 규모가 95조9천억원으로 합법 사행산업 26조원의 3.7배. 청소년 도박 상담도 1년 새 41% 늘어 5,800명을 넘었음</span></div>
+        <div class="bullet"><span class="dot">◾</span><span>그사이 판은 예측시장 <span class="sub">(선거·경기 결과에 돈을 거는 곳)</span>으로 번지는 중. 칼시 <span class="sub">(Kalshi)</span> 몸값은 1년 새 50억불에서 400억불로 뛰었고, 폴리마켓 <span class="sub">(Polymarket)</span>은 60배가 됐음. 예측시장 내부자 거래로는 첫 형사재판도 열렸음. 특수부대 군인이 마두로 <span class="sub">(베네수엘라 지도자)</span> 체포 작전을 미리 알고 폴리마켓에 걸어 41만불 가까이 벌었다는 혐의. 변호인은 도박일 뿐 파생상품 <span class="sub">(스왑)</span> 거래가 아니니 내부자 거래도 아니라는 입장</span></div>
+        <div class="bullet"><span class="dot">◾</span><span>다른 나라는 브레이크부터 찾는 중. 영국은 도박에 신용카드를 못 쓰게 했고, 전자지갑으로 돌아가는 길까지 막아 둠. 호주에선 베팅 업체 광고 문자·알림을 끊은 사람들이 베팅에 쓴 돈이 39% 줄었다는 실험 결과가 나왔음. 한국은 합법 문을 좁게 열어 뒀지만 불법 시장이 훨씬 큼. 불법 도박 규모가 95조9천억원으로 합법 사행산업 26조원의 3.7배. 청소년 도박 상담도 1년 새 41% 늘어 5,800명을 넘었음</span></div>
       </div>
-      <p style="font-size:11px; color:#aaa; margin:12px 0 0 0;">매수매도 추천 아님</p><div class="story-links"><div class="row"><span class="k">나온 것</span><span class="v"><a href="/wiki/nfl.html">NFL</a><span class="sep">·</span><a href="/wiki/jpmorgan.html">JP모건</a><span class="sep">·</span><a href="/wiki/kalshi.html">칼시(Kalshi)</a><span class="sep">·</span><a href="/wiki/polymarket.html">폴리마켓</a><span class="sep">·</span><a href="/topics/prediction-markets.html">예측시장</a></span></div><div class="row"><span class="k">같은 흐름</span><span class="v"><a href="/newsletters/2026/1028.html#story-2" title="규제완화 베팅 붐의 앞 장면"><b>10-28</b>코인 빠진 자리, 스포츠 베팅이 채운 로빈후드</a></span></div></div>
+      <p style="font-size:11px; color:#aaa; margin:12px 0 0 0;">매수매도 추천 아님</p><div class="story-links"><div class="row"><span class="k">나온 것</span><span class="v"><a href="/wiki/nfl.html">NFL</a><span class="sep">·</span><a href="/wiki/jpmorgan.html">JP모건</a><span class="sep">·</span><a href="/wiki/kalshi.html">칼시(Kalshi)</a><span class="sep">·</span><a href="/wiki/polymarket.html">폴리마켓</a><span class="sep">·</span><a href="/topics/prediction-markets.html">예측시장</a></span></div><div class="row"><span class="k">같은 흐름</span><span class="v"><a href="/newsletters/2026/0616.html#story-4" title="스포츠 돈 흐름의 다른 사례"><b>06-16</b>53년 가뭄 끝낸 닉스, 돈의 흐름</a></span></div></div>
     </div>
 <!-- /content -->
   </div><!-- DEAL -->
@@ -872,7 +982,7 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
     <div class="bullet"><span class="dot">◾</span><span><strong>Melrose</strong> <span class="sub">(항공 부품 회사 GKN 에어로스페이스를 가진 영국 지주사)</span>, 어드벤트·베인캐피털 컨소시엄에서 주당 700펜스, 약 88억파운드 현금 인수 제안을 받았음. 이사회는 확정 제안이 오면 추천하겠다는 입장. 주가는 장중 최대 26% 뜀 <a href="https://www.investegate.co.uk/announcement/rns/melrose-industries--mro/possible-offer-for-melrose-industries-plc/9916552" style="color:#888; font-size:12px;"><span class="sub">(Melrose 공시)</span></a></span></div>
     <div class="bullet"><span class="dot">◾</span><span><strong>Nexans</strong> <span class="sub">(프랑스 전선 회사)</span>, 멕시코 전선 회사 Viakable을 기업가치 44억불에 사기로 함. 매출 65%가 미국에서 나오는 회사. 대금은 증자와 채권으로 마련함 <a href="https://www.nexans.com/regulated-informations/nexans-to-acquire-viakable/" style="color:#888; font-size:12px;"><span class="sub">(Nexans 발표)</span></a></span></div>
     <div class="bullet"><span class="dot">◾</span><span><strong>COFCO International</strong> <span class="sub">(중국 국영 곡물 회사의 해외 무역 부문)</span>, 브라질 최대 철도 물류 회사 Rumo 지분 10%를 약 5억9,800만불에 사기로 함. 브라질 곡물이 항구로 가는 길에 중국 돈이 직접 들어감 <a href="https://www.bloomberg.com/news/articles/2026-12-09/brazil-s-cosan-to-sell-10-rumo-stake-to-cofco-for-598-million" style="color:#888; font-size:12px;"><span class="sub">(Bloomberg)</span></a></span></div>
-    <div class="bullet"><span class="dot">◾</span><span><strong>Tencent</strong>, 빚 갚을 돈이 급한 Ubisoft <span class="sub">(어쌔신 크리드 만드는 프랑스 게임사)</span>에 4억4,800만유로를 넣기로 함. 대부분은 인기 게임 자회사 Vantage Studios로 들어가, 그 회사 텐센트 몫은 최대 33%쯤. 주가는 17% 뜀 <a href="https://www.bloomberg.com/news/articles/2026-12-09/tencent-invests-448-million-into-ubisoft-for-debt-repayments" style="color:#888; font-size:12px;"><span class="sub">(Bloomberg)</span></a></span></div>
+    <div class="bullet"><span class="dot">◾</span><span><strong>Tencent</strong>, 빚 갚을 돈이 급한 Ubisoft <span class="sub">(어쌔신 크리드 만드는 프랑스 게임사)</span>에 4억4,800만유로를 넣기로 함. 대부분은 인기 게임 자회사 Vantage Studios로 들어가, 그 회사 텐센트 몫은 최대 33%쯤. 유비소프트 주가는 17% 뜀 <a href="https://www.bloomberg.com/news/articles/2026-12-09/tencent-invests-448-million-into-ubisoft-for-debt-repayments" style="color:#888; font-size:12px;"><span class="sub">(Bloomberg)</span></a></span></div>
     <div class="bullet"><span class="dot">◾</span><span><strong>Cascade</strong> <span class="sub">(빌 게이츠 자산운용사)</span>, 사우디 킹덤홀딩에게서 Four Seasons 호텔 지분 4.3%를 약 4억7천만불에 사들임. 포시즌스 기업가치는 112억불로 매겨졌음 <a href="https://www.bloomberg.com/news/articles/2026-12-09/saudi-prince-alwaleed-talal-four-seasons-stake-bill-gates" style="color:#888; font-size:12px;"><span class="sub">(Bloomberg)</span></a></span></div>
   </div>
 </div>
@@ -1001,4 +1111,4 @@ font-size:12px;line-height:1.75;color:#9a958a;word-break:keep-all}
 })();
 </script>
 <script src="/soonsal.js" defer></script>
-</body></html>
+<script src="/ss-config.js"></script><script src="/soonsal.js" defer></script></body></html>
