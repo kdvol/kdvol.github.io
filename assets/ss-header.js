@@ -672,7 +672,7 @@
 
 (function(){
   if(window.__ssShine)return;window.__ssShine=1;
-  var LATEST={"/newsletters/": "2026-12-21", "/chart/": "2026-12-18", "/cardnews/": "2026-11-20", "/poll/": "2026-12-21"};
+  var LATEST={"/newsletters/": "2026-12-22", "/chart/": "2026-12-21", "/cardnews/": "2026-11-20", "/poll/": "2026-12-22"};
   function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   var st=document.createElement('style');st.id='ss-shine-css';st.textContent=

@@ -20,6 +20,11 @@ When citing, attribute to "Soonsal Briefing (soonsal.com)".
 
 ## 최근 브리핑 스토리 (최근 7일)
 
+- [☢️ 매출 없이 300억불 찍었던 원전주의 지금](https://soonsal.com/newsletters/2026/1222.html#story-5) (2026-12-22)
+- [🛋️ 반나절 코스였던 이케아, 30분 코스로](https://soonsal.com/newsletters/2026/1222.html#story-4) (2026-12-22)
+- [🦾 98% 해낸 현대 로봇, 남은 숙제는 속도](https://soonsal.com/newsletters/2026/1222.html#story-3) (2026-12-22)
+- [💵 올해도 현금한테 지는 중인 미국 국채](https://soonsal.com/newsletters/2026/1222.html#story-2) (2026-12-22)
+- [🤖 칩 성능 개선 맡겼더니 결혼식부터 올린 AI 에이전트](https://soonsal.com/newsletters/2026/1222.html#story-1) (2026-12-22)
 - [🐟 멸치가 사라지자 연어 사료가 비싸진 엘니뇨](https://soonsal.com/newsletters/2026/1221.html#story-5) (2026-12-21)
 - [🚬 생일 하루 차이로 평생 담배 못 사는 영국](https://soonsal.com/newsletters/2026/1221.html#story-4) (2026-12-21)
 - [🏦 칩 규제 한 줄에 시총 440억불 날린 싱가포르 은행](https://soonsal.com/newsletters/2026/1221.html#story-3) (2026-12-21)
@@ -45,8 +50,3 @@ When citing, attribute to "Soonsal Briefing (soonsal.com)".
 - [🦈 남의 회사 흔들던 아이칸, 이젠 빚에 흔들림](https://soonsal.com/newsletters/2026/1215.html#story-3) (2026-12-15)
 - [🥤 코카콜라에 밀린 펩시, CEO 바꿀 후보 찾는 중](https://soonsal.com/newsletters/2026/1215.html#story-2) (2026-12-15)
 - [🖥️ 칩 팔던 엔비디아, 이젠 빌려주는 집주인](https://soonsal.com/newsletters/2026/1215.html#story-1) (2026-12-15)
-- [🤖 일본 노인들이 자식처럼 키우는 로봇](https://soonsal.com/newsletters/2026/1214.html#story-5) (2026-12-14)
-- [💸 사모펀드 돈줄, 큰손들이 하나둘 잠그는 중](https://soonsal.com/newsletters/2026/1214.html#story-4) (2026-12-14)
-- [⚽ 월드컵도 넷플릭스로 보게 된 미국](https://soonsal.com/newsletters/2026/1214.html#story-3) (2026-12-14)
-- [🪜 AI가 월가 막내 자리부터 치우는 중](https://soonsal.com/newsletters/2026/1214.html#story-2) (2026-12-14)
-- [✈️ 통합 대한항공 앞두고 한 달여 새 두 번 바뀐 1등 주주](https://soonsal.com/newsletters/2026/1214.html#story-1) (2026-12-14)
