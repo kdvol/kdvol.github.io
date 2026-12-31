@@ -433,7 +433,7 @@
   function trackTopic(kind, story, ms) {
     if (!story || optedOut() || navigator.webdriver) return;
     var key = typeof story === 'string' ? story : storyKey(story);
-    if (!/^(?:\d{4}c?-\d{1,2}|m\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(key || '')) return;
+    if (!/^(?:(?:20\d{2})?\d{4}c?-\d{1,2}|m\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*)$/.test(key || '')) return;
     var v = vid();
     if (!v) return;
     beacon({ t: 'topic', v: v, topic: key, k: kind,
@@ -874,25 +874,24 @@
   }
   var HAS_BACKEND = !!API;
 
-  var STORY_KEY_RE = /^(?:\d{4}c?-\d{1,2}|m\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
-  var ISSUE_KEY_RE = /^(?:\d{4}c?|m\d{8})$/;
+  var STORY_KEY_RE = /^(?:(?:20\d{2})?\d{4}c?-\d{1,2}|m\d{8}-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
+  var ISSUE_KEY_RE = /^(?:(?:20\d{2})?\d{4}c?|m\d{8})$/;
 
   function issueKey() {
     var marked = document.querySelector('[data-ss-issue]');
     var explicit = marked && marked.getAttribute('data-ss-issue');
     if (explicit && ISSUE_KEY_RE.test(explicit)) return explicit;
-    var m = location.pathname.match(/\/newsletters\/2026\/(\d{4})(-crypto)?\.html/);
-    return m ? m[1] + (m[2] ? 'c' : '') : null;
+    var m = location.pathname.match(/\/newsletters\/(20\d{2})\/(\d{4})(-crypto)?\.html/);
+    return m ? (m[1] > '2026' ? m[1] : '') + m[2] + (m[3] ? 'c' : '') : null;
   }
 
   function storyKey(story) {
     var explicit = story && story.getAttribute && story.getAttribute('data-ss-story');
     if (explicit && STORY_KEY_RE.test(explicit)) return explicit;
-    var m = location.pathname.match(/\/newsletters\/2026\/(\d{4})(-crypto)?\.html/);
-    var all = document.querySelectorAll('.story'), idx = 0;
+    var all = document.querySelectorAll('.story'), idx = 0, iss = issueKey();
     for (var i = 0; i < all.length; i++) { if (all[i] === story) { idx = i + 1; break; } }
-    if (!m || !idx) return null;
-    return m[1] + (m[2] ? 'c' : '') + '-' + idx;
+    if (!iss || iss.charAt(0) === 'm' || !idx) return null;
+    return iss + '-' + idx;
   }
 
   function localVotes() {
@@ -1342,10 +1341,9 @@
     var morning = String(story).match(/^m(\d{4})(\d{2})(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$/);
     if (morning) return '/chart/' + morning[1] + '/' + morning[2] + morning[3] +
       '.html#' + morning[4];
-    var m = String(story).match(/^(\d{4})(c?)-(\d+)$/);
+    var m = String(story).match(/^(20\d{2})?(\d{4})(c?)-(\d+)$/);   // 연도 없는 번호는 2026년
     if (!m) return '#';
-    var y = new Date().getFullYear();
-    return '/newsletters/' + y + '/' + m[1] + (m[2] ? 'c' : '') + '.html#story-' + m[3];
+    return '/newsletters/' + (m[1] || '2026') + '/' + m[2] + (m[3] ? '-crypto' : '') + '.html#story-' + m[4];
   }
 
   function submitC(key, w, go) {
@@ -1592,7 +1590,7 @@
 
   // ── 오늘의 논점 → 순살톡 ────────────────────────────────
   function mountTalk() {
-    if (!/\/newsletters\/2026\//.test(location.pathname)) return;
+    if (!/\/newsletters\/20\d{2}\//.test(location.pathname)) return;
     if (document.querySelector('.ss-talk')) return;
     var stories = document.querySelectorAll('.story');
     if (!stories.length) return;
@@ -1639,19 +1637,19 @@
   function shimUrl(story) {
     // 회차 번호가 붙은 스토리는 어디서 공유하든(홈 포함) 그날 뉴스레터 그 스토리로 가는 /s/ 페이지 (KD 2026-10-26)
     var sidN = story && story.getAttribute && story.getAttribute('data-ss-story');
-    if (sidN && /^\d{4}c?-\d{1,2}$/.test(sidN)) return location.origin + '/s/' + sidN + '.html';
+    if (sidN && /^(?:20\d{2})?\d{4}c?-\d{1,2}$/.test(sidN)) return location.origin + '/s/' + sidN + '.html';
     var key = storyKey(story);
     if (/^m\d{8}-/.test(key || '')) {
       return location.origin + location.pathname + (story.id ? '#' + story.id : '');
     }
     // id 파싱 금지(광고 스토리 등 커스텀 id가 잘못된 URL을 만들었음) → 위치 기반.
     // atomize의 넘버링과 동일: 전체 .story div 중 몇 번째인가.
-    var m = location.pathname.match(/\/newsletters\/2026\/(\d{4})(-crypto)?\.html/);
+    var m = location.pathname.match(/\/newsletters\/(20\d{2})\/(\d{4})(-crypto)?\.html/);
     var all = document.querySelectorAll('.story');
     var idx = 0;
     for (var i = 0; i < all.length; i++) { if (all[i] === story) { idx = i + 1; break; } }
     if (!m || !idx) return location.origin + location.pathname + (story.id ? '#' + story.id : '');
-    var id = m[1] + (m[2] ? 'c' : '') + '-' + idx;
+    var id = (m[1] > '2026' ? m[1] : '') + m[2] + (m[3] ? 'c' : '') + '-' + idx;
     return location.origin + '/s/' + id + '.html';
   }
 

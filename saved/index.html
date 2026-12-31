@@ -335,10 +335,10 @@ transition:color .18s ease,background .18s ease}
   function urlOf(id, date) {
     var c = /^m(\d{4})(\d{2})(\d{2})-([a-z0-9-]+)$/.exec(id);   // 차트 꼭지 → 그날 차트의 그 꼭지 (KD 2026-10-16)
     if (c) return '/chart/' + c[1] + '/' + c[2] + c[3] + '.html#' + c[4];
-    var m = /^(\d{4})(c?)-(\d+)$/.exec(id);
+    var m = /^(20\d{2})?(\d{4})(c?)-(\d+)$/.exec(id);   // 2027년부터 20270104-3
     if (!m) return null;
-    return '/newsletters/' + date.slice(0, 4) + '/' + m[1] +
-           (m[2] ? '-crypto' : '') + '.html#story-' + m[3];
+    return '/newsletters/' + (m[1] || '2026') + '/' + m[2] +
+           (m[3] ? '-crypto' : '') + '.html#story-' + m[4];
   }
 
   function items() {

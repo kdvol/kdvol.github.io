@@ -199,8 +199,8 @@
       '<div class="ft"><a href="/account/" rel="nofollow">내 계정 · 모은 글 · 댓글 · 팔로우 →</a></div>';
     document.body.appendChild(pn);
     function surl(stry){stry=String(stry||'');var mm=stry.match(/^m(\d{4})(\d{2})(\d{2})-([a-z0-9-]+)$/);
-      if(mm)return '/chart/'+mm[1]+'/'+mm[2]+mm[3]+'.html#'+mm[4];var m=stry.match(/^(\d{4})(c?)-(\d+)$/);
-      return m?'/newsletters/2026/'+m[1]+m[2]+'.html#story-'+m[3]:'/talk/'}
+      if(mm)return '/chart/'+mm[1]+'/'+mm[2]+mm[3]+'.html#'+mm[4];var m=stry.match(/^(20\d{2})?(\d{4})(c?)-(\d+)$/);   // 연도 없는 번호는 2026년
+      return m?'/newsletters/'+(m[1]||'2026')+'/'+m[2]+(m[3]?'-crypto':'')+'.html#story-'+m[4]:'/talk/'}
     function ago(t){var d=Math.floor(Date.now()/1000)-t;return d<60?'방금':d<3600?Math.floor(d/60)+'분 전':d<86400?Math.floor(d/3600)+'시간 전':Math.floor(d/86400)+'일 전'}
     var loaded=false;
     function load(){if(loaded)return;loaded=true;
@@ -384,7 +384,7 @@
       //   노출은 맥락을 붙인 채로 더한다: 홈 「오늘의 순살」 목록의 그 스토리 바로 아래 한 줄, 뉴스레터 목차의 그 스토리 옆 🗳️.
       var sm=String(p.story||'').match(/-(\d+)$/),sn=sm&&sm[1];if(!sn)return;
       var scope=home?document.getElementById('nlwrap'):document;
-      if(!home&&iss.getAttribute('data-ss-issue')!==p.day.slice(5,7)+p.day.slice(8,10))return;   // 그날 회차에서만
+      if(!home&&iss.getAttribute('data-ss-issue')!==(p.day<'2027'?'':p.day.slice(0,4))+p.day.slice(5,7)+p.day.slice(8,10))return;   // 그날 회차에서만
       if(!scope)return;
       var at=scope.querySelector('#story-'+sn);
       if(!at||document.querySelector('.ss-poll'))return;
@@ -478,8 +478,8 @@
     var t=el.querySelector('[id$="-title"],.story-title,h2,h3');var title=(t?t.textContent:document.title).replace(/\s+/g,' ').trim();
     var li=el.querySelector('.bullet')||el.querySelector('li');var desc=(li?li.textContent:'').replace(/\s+/g,' ').trim().slice(0,90);
     // 뉴스레터 스토리(회차 번호)는 어디서 공유하든 /s/<번호>.html — 그날 뉴스레터 그 스토리로 바로(홈에서 공유해도 홈·더보기로 안 감, KD 10/26)
-    var url=el.getAttribute('data-ss-url')||(/^\d{4}c?-\d{1,2}$/.test(sid)?location.origin+'/s/'+sid+'.html':(location.origin+location.pathname+(m?'#story-'+m[1]:'')));   // 차트 꼭지는 #slug 를 붙여 둔다
-    var img=/^\d{4}c?-\d{1,2}$/.test(sid)?location.origin+'/share/'+sid+'.jpg':(document.querySelector('meta[property="og:image"]')||{}).content;
+    var url=el.getAttribute('data-ss-url')||(/^(?:20\d{2})?\d{4}c?-\d{1,2}$/.test(sid)?location.origin+'/s/'+sid+'.html':(location.origin+location.pathname+(m?'#story-'+m[1]:'')));   // 차트 꼭지는 #slug 를 붙여 둔다
+    var img=/^(?:20\d{2})?\d{4}c?-\d{1,2}$/.test(sid)?location.origin+'/share/'+sid+'.jpg':(document.querySelector('meta[property="og:image"]')||{}).content;
     kakaoSdk(function(){Kakao.Share.sendDefault({objectType:'feed',
       content:{title:title,description:desc||'글로벌 금융·경제 뉴스, 매일 아침 5분 살코기만',imageUrl:img,imageWidth:1200,imageHeight:630,
         link:{mobileWebUrl:url,webUrl:url}},
@@ -843,8 +843,8 @@
 
   // ── 회원 지난 글 창 (KD 2026-10-24 「로그인한 사람들의 과거 이력들도 눌러서 볼 수 있게 — MLB파크 기존 게시물 보기처럼」) ──
   //   window.ssMember(회원번호, 제목함수?) — 순살톡·오늘의 질문 댓글의 ✓회원 이름을 누르면 아래에서 올라온다. GET /member?u=
-  function storyHref(st,ts){var y=new Date((ts||0)*1000).getFullYear()||2026,m=/^(\d{4})(c?)-(\d{1,2})$/.exec(st);
-    if(m)return '/newsletters/'+y+'/'+m[1]+(m[2]?'-crypto':'')+'.html#story-'+m[3];
+  function storyHref(st){var m=/^(20\d{2})?(\d{4})(c?)-(\d{1,2})$/.exec(st);
+    if(m)return '/newsletters/'+(m[1]||'2026')+'/'+m[2]+(m[3]?'-crypto':'')+'.html#story-'+m[4];
     var c=/^m(\d{4})(\d{4})-(.+)$/.exec(st);return c?'/chart/'+c[1]+'/'+c[2]+'.html#'+c[3]:'#'}
   function sAgo(t){var s=Math.max(0,Math.floor(Date.now()/1000)-t);return s<3600?Math.max(1,Math.floor(s/60))+'분':s<86400?Math.floor(s/3600)+'시간':Math.floor(s/86400)+'일'}
   window.ssMember=function(u,tf){if(!/^[0-9a-f]{16,40}$/.test(u||''))return;
@@ -940,8 +940,8 @@
   //   메일 링크로 들어온 세션은 메일 쪽(reads)이 이미 세므로 그 세션 내내 뺀다(중복 방지).
   var fromMail=/[?&]ss=[a-f0-9]{16}\.|[?&]s=[a-f0-9]{16}\b|utm_source=mail|utm_medium=email|[?&]m=1\b/.test(location.search);
   try{if(fromMail)sessionStorage.setItem('ss_mail_sess','1');else if(sessionStorage.getItem('ss_mail_sess'))fromMail=true}catch(e){}
-  var nlm=location.pathname.match(/^\/newsletters\/\d{4}\/(\d{4})(-crypto)?\.html$/),
-      issN=nlm?nlm[1]+(nlm[2]?'c':''):((location.pathname==='/'||location.pathname==='/index.html')?'home':'');
+  var nlm=location.pathname.match(/^\/newsletters\/(\d{4})\/(\d{4})(-crypto)?\.html$/),
+      issN=nlm?(nlm[1]>'2026'?nlm[1]:'')+nlm[2]+(nlm[3]?'c':''):((location.pathname==='/'||location.pathname==='/index.html')?'home':'');
   function sread(ch){if(issN&&!fromMail&&isSub())tsend({t:'sread',ch:ch,i:issN})}
   // ── 앱 알림 (KD 2026-10-29 「앱 설치한 사람에게 매일 그날 뉴스레터 — 앱 내 알림만」·「카카오톡처럼 안 읽은 개수 띄워서 눌러 보고 싶게」) ──
   //   앱으로 연 경우에만. 「알림 켜기」 → /sw.js(알림 전용, 캐시 없음) 등록 + 푸시 구독 → 매일 아침 뉴스레터 알림.

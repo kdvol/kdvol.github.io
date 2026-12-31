@@ -600,14 +600,14 @@ function label(story) {
   return m ? m.t : story;
 }
 function href(story) {
-  var m = SMAP[story], x = /^(\d{4})(c?)-(\d+)$/.exec(story);
+  var m = SMAP[story], x = /^(?:20\d{2})?(\d{4})(c?)-(\d+)$/.exec(story);
   if (!m || !x) return '#';
   return '/newsletters/' + m.y + '/' + x[1] + (x[2] ? '-crypto' : '') +
          '.html#story-' + x[3];
 }
 // 0812-3 → 08.12. 날짜를 따로 심지 않는다.
 function sdate(story) {
-  var x = /^(\d{2})(\d{2})c?-/.exec(story);
+  var x = /^(?:20\d{2})?(\d{2})(\d{2})c?-/.exec(story);
   return x ? x[1] + '.' + x[2] : '';
 }
 function slabel(story) {
